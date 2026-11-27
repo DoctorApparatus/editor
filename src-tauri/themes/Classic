@@ -1,0 +1,23 @@
+# Classic: the dock's midnight look, indigo-black ground and warm ink, one amber signal
+background = #0f1220
+foreground = #efeae0
+cursor-color = #f0b35a
+cursor-text = #0f1220
+selection-background = #2b2f45
+selection-foreground = #efeae0
+palette = 0=#191c2e
+palette = 1=#ff7a70
+palette = 2=#5cc795
+palette = 3=#f0b35a
+palette = 4=#7aa2f7
+palette = 5=#c89cf2
+palette = 6=#62c6d6
+palette = 7=#cfc9bd
+palette = 8=#565b78
+palette = 9=#ff968d
+palette = 10=#7fd8ad
+palette = 11=#ffc978
+palette = 12=#9bb8ff
+palette = 13=#dbb8ff
+palette = 14=#86d8e5
+palette = 15=#efeae0

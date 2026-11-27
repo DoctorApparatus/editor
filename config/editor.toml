@@ -1,0 +1,55 @@
+#:schema ./editor.schema.json
+# Example config. Copy to ~/.config/editor/editor.toml (`just install-config`) and edit.
+# Every key is optional; these are the defaults.
+
+[terminal]
+# Built-in: Clinical, Clinical Dark, Classic, Test Chamber, Test Chamber Night, Night Red, Cream.
+# Any Ghostty theme works too: files in ~/.config/editor/themes, ~/.config/ghostty/themes or
+# /usr/share/ghostty/themes. Ctrl+Shift+K picks one and saves it here.
+scheme = "Clinical Dark"
+# "scheme": the window follows the terminal colours. Or a UI kit palette: clinical, classic,
+# business, dotmatrix, cream, testchamber, nightred.
+chrome = "scheme"
+font-family = '"JetBrains Mono", "Iosevka", "Fira Code", monospace'
+font-size = 14
+line-height = 1.15
+# shell = "/usr/bin/zsh"     # default: $SHELL
+# args = ["-l"]
+# cwd = "~/Projects"         # default: home (or the folder given on the command line)
+cursor-style = "block"       # block, bar, underline
+cursor-blink = true
+scrollback = 10000
+
+[docs]
+# Markdown folders shown in the Documents panel. The editor only reads and writes in here.
+dirs = ["~/Notes"]
+
+[agent]
+# Written by the agent settings (Ctrl+,). The agent itself is not connected yet.
+name = "Assistant"
+provider = "openai"          # openai (any OpenAI-compatible server) or anthropic
+model = "llama3.1:8b"
+base-url = "http://localhost:11434/v1"
+key-env = ""                 # e.g. "ANTHROPIC_API_KEY": the variable's name, never the key
+system-prompt = "You are a concise assistant inside a terminal editor."
+temperature = 0.4
+max-tokens = 2048
+read-terminal = true
+write-terminal = false
+
+[voice]
+enabled = false              # placeholder
+
+[extensions]
+# Built-in extensions to switch off: docs, canvas, agent-settings, voice, scheme-picker,
+# extensions-manager, mcp-status. Copy one to ~/.config/editor/extensions to change it (`editor --eject NAME`).
+disabled = []
+
+[mcp]
+# An MCP server for coding assistants and agents, on http://127.0.0.1:7437/mcp.
+# Connect: claude mcp add editor -- editor --mcp      (stdio bridge, finds port and token)
+#      or: HTTP with the header "Authorization: Bearer <token from ~/.config/editor/mcp-token>"
+enabled = true
+port = 7437
+require-token = true
+allow-terminal-input = true  # agents may type into your terminals (terminal_send)

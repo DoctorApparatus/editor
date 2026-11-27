@@ -1,0 +1,23 @@
+# Clinical: paper and ink, orange and blue accents (matches the desktop shell's clinical palette)
+background = #f3f2ed
+foreground = #1c1d1f
+cursor-color = #ff8a00
+cursor-text = #1c1d1f
+selection-background = #ffd9a8
+selection-foreground = #1c1d1f
+palette = 0=#1c1d1f
+palette = 1=#c23b33
+palette = 2=#2f7d4f
+palette = 3=#b86a00
+palette = 4=#1a7fc4
+palette = 5=#8a4fb0
+palette = 6=#16838c
+palette = 7=#d9d7cf
+palette = 8=#75777a
+palette = 9=#d6453d
+palette = 10=#3a9a62
+palette = 11=#ff8a00
+palette = 12=#1ea7ff
+palette = 13=#a56bd0
+palette = 14=#1fa5b0
+palette = 15=#ffffff

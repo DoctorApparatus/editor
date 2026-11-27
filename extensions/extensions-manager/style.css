@@ -1,0 +1,23 @@
+/* extensions-manager: built-in extension. Colours only from the theme tokens. */
+.ext-body { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.ext-banner { padding: 8px 10px; border: 1px solid var(--focus); border-radius: var(--radius); background: var(--card); }
+.ext-folder { display: flex; align-items: center; gap: 8px; }
+.ext-folder code { font-family: var(--mono); font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.ext-item { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+.ext-item[data-status="failed"], .ext-item[data-status="skipped"] { border-color: var(--late); }
+.ext-row { display: flex; align-items: center; gap: 8px; }
+.ext-name { font-weight: 700; }
+.ext-version, .ext-desc, .ext-added, .ext-note, .ext-empty .muted { color: var(--muted); font-size: 12px; }
+.ext-status { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.status-loaded { color: var(--ok); } .status-failed, .status-skipped { color: var(--late); } .status-off { color: var(--muted); }
+.ext-history summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.ext-snap { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 3px 0; font-size: 12px; }
+.ext-snap-time { color: var(--muted); font-family: var(--mono); }
+.ext-snap-msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ext-snap-now { color: var(--muted); font-size: 11px; padding: 0 10px; }
+.ext-section { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.ext-tag { font-size: 11px; color: var(--muted); }
+.ext-item[data-status="replaced"] { opacity: 0.6; }
+.ext-actions { display: flex; gap: 6px; }
+.ext-process summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.ext-stderr { margin: 4px 0 0; padding: 6px 8px; background: var(--card); border-radius: var(--radius); font-family: var(--mono); font-size: 11px; max-height: 160px; overflow: auto; white-space: pre-wrap; }

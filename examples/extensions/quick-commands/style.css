@@ -1,0 +1,10 @@
+.qc-body { display: flex; flex-direction: column; gap: 10px; padding: 12px; overflow-y: auto; }
+.qc-list { display: flex; flex-direction: column; gap: 6px; }
+.qc-row { display: flex; gap: 6px; }
+.qc-run {
+  flex: 1; text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); color: var(--fg); font-family: var(--mono); font-size: 12px; cursor: pointer;
+}
+.qc-run:hover { border-color: var(--focus); }
+.qc-remove { width: 30px; border: 1px solid transparent; border-radius: var(--radius); background: none; color: var(--muted); cursor: pointer; }
+.qc-remove:hover { border-color: var(--line); color: var(--fg); }

@@ -1,0 +1,6 @@
+name = "voice"
+version = "1.0.0"
+description = "Voice input bar (placeholder until speech-to-text exists)"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true

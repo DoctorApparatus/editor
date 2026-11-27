@@ -1,0 +1,15 @@
+/* agent-settings: built-in extension. Colours only from the theme tokens. */
+.agent-form { display: flex; flex-direction: column; gap: 12px; padding: 14px; overflow-y: auto; }
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.presets .field-label { width: 100%; }
+.permissions { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+.permissions legend { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0 4px; }
+.permissions .field { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 8px; }
+.permissions .field-label { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; color: var(--fg); }
+.key-state { font-size: 12px; margin-top: -6px; }
+.key-state[data-state="ok"] { color: var(--ok); }
+.key-state[data-state="missing"] { color: var(--late); }
+.key-state[data-state="none"] { color: var(--muted); }
+.agent-message[data-state="ok"] { color: var(--ok); }
+.agent-message[data-state="error"] { color: var(--late); }
+.drawer-actions { display: flex; gap: 8px; }

@@ -1,0 +1,11 @@
+/* scheme-picker: built-in extension. Colours only from the theme tokens. */
+.scheme-picker { right: 8px; bottom: calc(var(--bar-h) + 6px); width: 320px; max-height: min(480px, 70vh); display: flex; flex-direction: column; }
+.picker-filter { margin: 10px 10px 6px; }
+.picker-swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin: 0 10px 6px; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius); }
+.picker-swatches span { height: 14px; border-radius: 1px; }
+.picker-error { grid-column: 1 / -1; color: var(--late); height: auto !important; }
+.picker-list { overflow-y: auto; padding: 0 4px 6px; }
+.picker-item { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; cursor: pointer; border-radius: var(--radius); }
+.picker-item.active { background: var(--card); box-shadow: inset 2px 0 0 var(--focus); }
+.picker-source { color: var(--muted); font-size: 11px; }
+.picker-empty { color: var(--muted); padding: 8px; }

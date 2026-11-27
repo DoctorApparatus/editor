@@ -1,0 +1,6 @@
+name = "mcp-status"
+version = "1.0.0"
+description = "MCP server: how coding assistants connect, and a live log of what they do"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true

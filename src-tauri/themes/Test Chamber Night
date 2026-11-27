@@ -1,0 +1,23 @@
+# Test Chamber Night: the night variant, near-black with orange
+background = #14171a
+foreground = #e8eaec
+cursor-color = #ff8a1f
+cursor-text = #14171a
+selection-background = #3b2e22
+selection-foreground = #e8eaec
+palette = 0=#1d2125
+palette = 1=#ff6a4d
+palette = 2=#6fcf97
+palette = 3=#f2b14a
+palette = 4=#5aa7ff
+palette = 5=#c792ea
+palette = 6=#4fd1d9
+palette = 7=#c5c9cc
+palette = 8=#5a6168
+palette = 9=#ff8a73
+palette = 10=#8fe0b0
+palette = 11=#ff8a1f
+palette = 12=#82bdff
+palette = 13=#dcb0f5
+palette = 14=#7fe3e9
+palette = 15=#ffffff

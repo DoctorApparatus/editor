@@ -1,0 +1,6 @@
+name = "docs"
+version = "1.0.0"
+description = "Documents: markdown files from [docs] dirs, rendered or edited"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true

@@ -1,0 +1,6 @@
+name = "agent-settings"
+version = "1.0.0"
+description = "Agent settings: provider, model, endpoint, key variable, prompt and terminal permissions"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true

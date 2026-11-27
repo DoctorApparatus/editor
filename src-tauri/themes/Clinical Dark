@@ -1,0 +1,23 @@
+# Clinical Dark: the clinical accents on graphite
+background = #16181a
+foreground = #e6e4dc
+cursor-color = #ff8a00
+cursor-text = #16181a
+selection-background = #3a3328
+selection-foreground = #f3f2ed
+palette = 0=#1c1d1f
+palette = 1=#e5534b
+palette = 2=#4fb37a
+palette = 3=#e8a33c
+palette = 4=#3aa8f0
+palette = 5=#b88ae0
+palette = 6=#3cc0c9
+palette = 7=#cfccc3
+palette = 8=#5d6064
+palette = 9=#ff6b61
+palette = 10=#6fd39a
+palette = 11=#ff8a00
+palette = 12=#1ea7ff
+palette = 13=#cfa6f2
+palette = 14=#5fdbe3
+palette = 15=#f3f2ed

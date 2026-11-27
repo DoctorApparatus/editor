@@ -1,0 +1,1 @@
+../../src/extensions/editor-api.d.ts

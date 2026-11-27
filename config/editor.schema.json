@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Config",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "$ref": "#/$defs/Agent",
+      "default": {
+        "base-url": "http://localhost:11434/v1",
+        "key-env": "",
+        "max-tokens": 2048,
+        "model": "llama3.1:8b",
+        "name": "Assistant",
+        "provider": "openai",
+        "read-terminal": true,
+        "system-prompt": "You are a concise assistant inside a terminal editor.",
+        "temperature": 0.4000000059604645,
+        "write-terminal": false
+      }
+    },
+    "docs": {
+      "$ref": "#/$defs/Docs",
+      "default": {
+        "dirs": [
+          "~/Notes"
+        ]
+      }
+    },
+    "extensions": {
+      "$ref": "#/$defs/ExtensionsConfig",
+      "default": {
+        "disabled": []
+      }
+    },
+    "mcp": {
+      "$ref": "#/$defs/Mcp",
+      "default": {
+        "allow-terminal-input": true,
+        "enabled": true,
+        "port": 7437,
+        "require-token": true
+      }
+    },
+    "terminal": {
+      "$ref": "#/$defs/Terminal",
+      "default": {
+        "args": [],
+        "chrome": "scheme",
+        "cursor-blink": true,
+        "cursor-style": "block",
+        "cwd": null,
+        "font-family": "\"JetBrains Mono\", \"Iosevka\", \"Fira Code\", monospace",
+        "font-size": 14.0,
+        "line-height": 1.149999976158142,
+        "scheme": "Clinical Dark",
+        "scrollback": 10000,
+        "shell": null
+      }
+    },
+    "voice": {
+      "$ref": "#/$defs/Voice",
+      "default": {
+        "enabled": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Agent": {
+      "type": "object",
+      "properties": {
+        "base-url": {
+          "description": "Endpoint for OpenAI-compatible providers; empty means the provider's default.",
+          "type": "string",
+          "default": "http://localhost:11434/v1"
+        },
+        "key-env": {
+          "description": "Name of the environment variable holding the API key. The key itself never goes in a file.",
+          "type": "string",
+          "default": ""
+        },
+        "max-tokens": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 2048,
+          "minimum": 0
+        },
+        "model": {
+          "type": "string",
+          "default": "llama3.1:8b"
+        },
+        "name": {
+          "type": "string",
+          "default": "Assistant"
+        },
+        "provider": {
+          "$ref": "#/$defs/Provider",
+          "default": "openai"
+        },
+        "read-terminal": {
+          "description": "Let the agent read the terminal's visible text as context.",
+          "type": "boolean",
+          "default": true
+        },
+        "system-prompt": {
+          "type": "string",
+          "default": "You are a concise assistant inside a terminal editor."
+        },
+        "temperature": {
+          "type": "number",
+          "format": "float",
+          "default": 0.4000000059604645
+        },
+        "write-terminal": {
+          "description": "Let the agent type into the terminal (always asks first).",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "CursorStyle": {
+      "type": "string",
+      "enum": [
+        "block",
+        "bar",
+        "underline"
+      ]
+    },
+    "Docs": {
+      "type": "object",
+      "properties": {
+        "dirs": {
+          "description": "Folders with markdown documents (`~` allowed). The editor only reads and writes in here.",
+          "type": "array",
+          "default": [
+            "~/Notes"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ExtensionsConfig": {
+      "type": "object",
+      "properties": {
+        "disabled": {
+          "description": "Built-in extensions to switch off, by name (e.g. \"voice\"). Your own extensions are switched\noff with `enabled = false` in their extension.toml.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Mcp": {
+      "description": "The MCP server: coding assistants and agents connect to it to drive the editor (terminals,\nextensions, canvas, config). Localhost only, with a token.",
+      "type": "object",
+      "properties": {
+        "allow-terminal-input": {
+          "description": "Let agents type into the terminals (terminal_send).",
+          "type": "boolean",
+          "default": true
+        },
+        "enabled": {
+          "description": "Start the server with the editor.",
+          "type": "boolean",
+          "default": true
+        },
+        "port": {
+          "description": "Port on 127.0.0.1; if it's taken, the next free one of the following ten is used.",
+          "type": "integer",
+          "format": "uint16",
+          "default": 7437,
+          "maximum": 65535,
+          "minimum": 0
+        },
+        "require-token": {
+          "description": "Require `Authorization: Bearer <token>` (token in ~/.config/editor/mcp-token).",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "Provider": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "anthropic"
+          ]
+        },
+        {
+          "description": "Any OpenAI-compatible endpoint (OpenAI, Ollama, llama.cpp, vLLM, LM Studio, ...).",
+          "type": "string",
+          "const": "openai"
+        }
+      ]
+    },
+    "Terminal": {
+      "type": "object",
+      "properties": {
+        "args": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "chrome": {
+          "description": "Window colours: \"scheme\" follows the terminal scheme, or a UI kit palette id (\"clinical\").",
+          "type": "string",
+          "default": "scheme"
+        },
+        "cursor-blink": {
+          "type": "boolean",
+          "default": true
+        },
+        "cursor-style": {
+          "$ref": "#/$defs/CursorStyle",
+          "default": "block"
+        },
+        "cwd": {
+          "description": "Start directory; defaults to the home folder.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "font-family": {
+          "type": "string",
+          "default": "\"JetBrains Mono\", \"Iosevka\", \"Fira Code\", monospace"
+        },
+        "font-size": {
+          "type": "number",
+          "format": "float",
+          "default": 14.0
+        },
+        "line-height": {
+          "type": "number",
+          "format": "float",
+          "default": 1.149999976158142
+        },
+        "scheme": {
+          "description": "A colour scheme by name: a built-in one or any Ghostty theme file found on the system.",
+          "type": "string",
+          "default": "Clinical Dark"
+        },
+        "scrollback": {
+          "type": "integer",
+          "format": "uint32",
+          "default": 10000,
+          "minimum": 0
+        },
+        "shell": {
+          "description": "Program to run; defaults to $SHELL.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "Voice": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "description": "Placeholder until speech input exists.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

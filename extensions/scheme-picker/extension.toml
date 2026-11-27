@@ -1,0 +1,6 @@
+name = "scheme-picker"
+version = "1.0.0"
+description = "Colour scheme picker: live preview, Enter keeps it, Esc goes back"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true

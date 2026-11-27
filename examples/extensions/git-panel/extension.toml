@@ -1,0 +1,7 @@
+name = "git-panel"
+version = "0.1.0"
+description = "Branch, changed files and recent commits of a folder; a background program watches it"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true
+process = ["node", "server.mjs"]

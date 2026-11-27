@@ -1,0 +1,6 @@
+name = "canvas"
+version = "1.0.0"
+description = "Canvas: shows generative UI (JSON specs rendered with the UI kit)"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true

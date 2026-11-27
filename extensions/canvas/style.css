@@ -1,0 +1,9 @@
+/* canvas: built-in extension. Colours only from the theme tokens. */
+.canvas-examples { margin-left: auto; padding: 2px 6px; }
+.canvas-stage { flex: 1; overflow-y: auto; padding: 14px; min-height: 0; }
+.canvas-log { padding: 0 14px; min-height: 18px; color: var(--muted); font-size: 12px; }
+.canvas-spec { border-top: 1px solid var(--line); padding: 6px 12px; flex: none; }
+.canvas-spec summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.canvas-source { width: 100%; min-height: 160px; margin: 6px 0; font-family: var(--mono); font-size: 12px; }
+.canvas-spec .row { display: flex; gap: 8px; align-items: flex-start; }
+.canvas-problems { color: var(--late); font-size: 12px; font-family: var(--mono); }

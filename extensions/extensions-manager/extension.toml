@@ -1,0 +1,6 @@
+name = "extensions-manager"
+version = "1.0.0"
+description = "Extensions: what's loaded, errors, on/off, copies of built-ins, snapshots"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true

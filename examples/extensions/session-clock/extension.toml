@@ -1,0 +1,5 @@
+name = "session-clock"
+version = "0.1.0"
+description = "How long this editor has been open, in the status bar; click for a summary card"
+entry = "index.js"
+enabled = true

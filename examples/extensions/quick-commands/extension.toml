@@ -1,0 +1,6 @@
+name = "quick-commands"
+version = "0.1.0"
+description = "A side panel of buttons that type your frequent commands into the terminal"
+entry = "index.js"
+styles = ["style.css"]
+enabled = true

@@ -1,0 +1,23 @@
+# Night Red: red on black only, keeps night vision (every colour is a shade of red)
+background = #000000
+foreground = #c8281c
+cursor-color = #ff5040
+cursor-text = #000000
+selection-background = #3a0b07
+selection-foreground = #ff5040
+palette = 0=#000000
+palette = 1=#ff5040
+palette = 2=#9a2218
+palette = 3=#e0392b
+palette = 4=#7a1a12
+palette = 5=#b8291e
+palette = 6=#8c1f16
+palette = 7=#c8281c
+palette = 8=#4a0f0a
+palette = 9=#ff6a5c
+palette = 10=#b52a1f
+palette = 11=#ff5040
+palette = 12=#9a2218
+palette = 13=#d63426
+palette = 14=#a8261b
+palette = 15=#ff7a6e

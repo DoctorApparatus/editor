@@ -1,0 +1,23 @@
+# Cream: paper, forest-green ink, brick red
+background = #f3ecda
+foreground = #24402f
+cursor-color = #b04a31
+cursor-text = #f3ecda
+selection-background = #e6d6b3
+selection-foreground = #24402f
+palette = 0=#24402f
+palette = 1=#b04a31
+palette = 2=#3d7a4d
+palette = 3=#97701f
+palette = 4=#3b6a8a
+palette = 5=#87507a
+palette = 6=#3a7d78
+palette = 7=#d9cfb6
+palette = 8=#6f7c6a
+palette = 9=#c85f43
+palette = 10=#4f9562
+palette = 11=#b88a2b
+palette = 12=#4d84a8
+palette = 13=#a3668f
+palette = 14=#4a9993
+palette = 15=#fffaf0
