@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Editor
+GenericName=Terminal Editor
+Comment=A terminal-first editor that agents can extend
+Exec=editor %f
+Icon=network.apparatus.editor
+Terminal=false
+Categories=Development;
+Keywords=terminal;shell;console;editor;agent;mcp;
+StartupNotify=true
+StartupWMClass=editor
+Actions=safe;
+
+[Desktop Action safe]
+Name=Safe Mode (built-in extensions only)
+Exec=editor --safe

@@ -87,6 +87,19 @@ install-bin: build
     install -Dm755 {{tauri}}/target/release/editor ~/.local/bin/editor
     @echo "installed ~/.local/bin/editor"
 
+# binary, icon and launcher entry (shows up in your app menu as "Editor")
+install-desktop: install-bin
+    install -Dm644 app-icon.svg ~/.local/share/icons/hicolor/scalable/apps/network.apparatus.editor.svg
+    install -Dm644 {{tauri}}/icons/icon.png ~/.local/share/icons/hicolor/512x512/apps/network.apparatus.editor.png
+    sed "s|^Exec=editor|Exec=$HOME/.local/bin/editor|" assets/editor.desktop > ~/.local/share/applications/editor.desktop
+    -update-desktop-database ~/.local/share/applications 2>/dev/null
+    -gtk-update-icon-cache -q ~/.local/share/icons/hicolor 2>/dev/null
+    @echo "installed ~/.local/share/applications/editor.desktop"
+
+# remove the launcher entry and icon (keeps the binary and your config)
+uninstall-desktop:
+    rm -f ~/.local/share/applications/editor.desktop ~/.local/share/icons/hicolor/scalable/apps/network.apparatus.editor.svg ~/.local/share/icons/hicolor/512x512/apps/network.apparatus.editor.png
+
 # .deb and .rpm packages
 bundle:
     npx tauri build

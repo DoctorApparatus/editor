@@ -23,7 +23,8 @@ just install-config  # optional: ~/.config/editor/editor.toml from config/editor
 ```
 
 `editor [DIR]` starts new terminals in DIR. `just install-bin` builds a release binary into
-`~/.local/bin`.
+`~/.local/bin`; `just install-desktop` does that and adds the icon and an "Editor" entry to your
+app menu (with a Safe Mode action). `just uninstall-desktop` removes the entry.
 
 ## Keys
 
