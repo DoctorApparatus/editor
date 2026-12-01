@@ -1,0 +1,118 @@
+# Builds the Linux packages and publishes them as a GitHub release.
+#
+# Trigger: push a tag that matches the app version, e.g.
+#   git tag v0.1.0 && git push origin v0.1.0
+# or run it by hand from the Actions tab (builds a draft release for the current version).
+#
+# The editor depends on `@apparatus/ui-kit` via `file:../ui-kit`, so the ui-kit repo is checked
+# out next to this one. Configure it with:
+#   - repo variable UI_KIT_REPO  (default: <owner>/ui-kit)
+#   - repo secret   UI_KIT_TOKEN (only if ui-kit is private: a fine-grained PAT with read access
+#                                 to its contents)
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  linux:
+    # 22.04 keeps the glibc requirement low so the binaries run on older distros too
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: editor
+    steps:
+      - name: Check out editor
+        uses: actions/checkout@v4
+        with:
+          path: editor
+
+      - name: Check out ui-kit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.UI_KIT_REPO || format('{0}/ui-kit', github.repository_owner) }}
+          token: ${{ secrets.UI_KIT_TOKEN || github.token }}
+          path: ui-kit
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(jq -r .version src-tauri/tauri.conf.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version $version in tauri.conf.json"
+            exit 1
+          fi
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev \
+            libssl-dev patchelf rpm file
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: editor/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: editor/src-tauri
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Test
+        run: |
+          npm test
+          cd src-tauri && cargo test --locked
+
+      - name: Build packages
+        run: npx tauri build --bundles deb,rpm,appimage
+
+      - name: Collect artifacts
+        id: collect
+        run: |
+          v=${{ steps.version.outputs.version }}
+          out="$GITHUB_WORKSPACE/out"
+          mkdir -p "$out"
+          b=src-tauri/target/release/bundle
+          cp $b/deb/*.deb $b/rpm/*.rpm $b/appimage/*.AppImage "$out/"
+          # plain binary + desktop entry + icons, for `tar xf` installs
+          stage="editor-$v-linux-x86_64"
+          mkdir -p "$stage"
+          cp src-tauri/target/release/editor assets/editor.desktop app-icon.svg "$stage/"
+          cp src-tauri/icons/icon.png "$stage/editor.png"
+          tar czf "$out/$stage.tar.gz" "$stage"
+          cd "$out" && sha256sum * > SHA256SUMS && ls -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editor-linux-x86_64
+          path: out/*
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.version.outputs.version }}"
+          flags=(--title "editor $tag" --generate-notes --target "$GITHUB_SHA")
+          [[ "$GITHUB_REF_TYPE" == "tag" ]] || flags+=(--draft)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$GITHUB_WORKSPACE"/out/* --clobber
+          else
+            gh release create "$tag" "${flags[@]}" "$GITHUB_WORKSPACE"/out/*
+          fi
